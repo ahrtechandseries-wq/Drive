@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drive Link Generator</title>
+
+<style>
+body{
+background:#0f172a;
+color:white;
+font-family:Arial;
+text-align:center;
+padding:40px;
+}
+
+.box{
+background:#1e293b;
+padding:30px;
+border-radius:10px;
+max-width:600px;
+margin:auto;
+}
+
+input{
+width:100%;
+padding:12px;
+border-radius:6px;
+border:none;
+margin-top:10px;
+}
+
+button{
+padding:12px 20px;
+margin-top:10px;
+border:none;
+border-radius:6px;
+background:#22c55e;
+color:white;
+cursor:pointer;
+}
+
+.copy{
+background:#3b82f6;
+margin-top:5px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Drive Link Generator</h2>
+
+<input id="link" placeholder="Paste Google Drive Link">
+
+<button onclick="generate()">Generate</button>
+
+<h3>Embed Page</h3>
+<input id="embedLink" readonly>
+<button class="copy" onclick="copy('embedLink')">Copy</button>
+
+<h3>Download Page</h3>
+<input id="downloadLink" readonly>
+<button class="copy" onclick="copy('downloadLink')">Copy</button>
+
+</div>
+
+<script>
+
+function extractID(url){
+
+if(url.includes("/file/d/")){
+return url.split("/file/d/")[1].split("/")[0];
+}
+
+if(url.includes("id=")){
+return url.split("id=")[1];
+}
+
+return null;
+}
+
+function generate(){
+
+let link=document.getElementById("link").value;
+
+let id=extractID(link);
+
+if(!id){
+alert("Invalid Drive Link");
+return;
+}
+
+let embed=location.origin+"/watch.html?id="+id;
+
+let download=location.origin+"/download.html?id="+id;
+
+document.getElementById("embedLink").value=embed;
+
+document.getElementById("downloadLink").value=download;
+
+}
+
+function copy(id){
+
+let text=document.getElementById(id);
+
+text.select();
+
+navigator.clipboard.writeText(text.value);
+
+alert("Copied!");
+
+}
+
+</script>
+
+</body>
+  </html>
