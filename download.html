@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Video</title>
+
+<style>
+
+body{
+background:#0f172a;
+color:white;
+text-align:center;
+font-family:Arial;
+padding:60px;
+}
+
+.btn{
+background:#22c55e;
+padding:15px 25px;
+border-radius:8px;
+text-decoration:none;
+color:white;
+font-size:18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Download Video</h2>
+
+<a id="btn" class="btn">Download Now</a>
+
+<script>
+
+let params=new URLSearchParams(location.search);
+
+let id=params.get("id");
+
+let link="https://drive.google.com/uc?export=download&id="+id;
+
+document.getElementById("btn").href=link;
+
+</script>
+
+</body>
+</html>
